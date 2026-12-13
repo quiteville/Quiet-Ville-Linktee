@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18151f">
+  <title>Quiet Ville Linktree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#top" class="logo">QV</a>
+    <span class="page-title">Social Links</span>
+    <button class="tv-container active" id="tvButton" type="button" role="switch" aria-checked="true" aria-label="Television color mode">
+      <span class="tv-label">Television</span>
+      <span class="tv-switch" aria-hidden="true"><span class="tv-knob"></span></span>
+      <span class="tv-state" aria-hidden="true">ON</span>
+    </button>
+  </header>
+
+  <main class="page" id="top">
+    <article class="profile-card" aria-labelledby="profile-title">
+      <div class="div-header">
+        <div class="banner-wrap">
+          <img src="images/image copy.png" alt="" class="header" onerror="this.hidden=true">
+        </div>
+        <div class="avatar-wrap">
+          <span class="avatar-fallback" aria-hidden="true">F</span>
+          <img src="images/image.png" alt="Friezy" class="pfp" onerror="this.hidden=true">
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <h1 id="profile-title">QUIET VILLE</h1>
+        <p class="subtitle">Cartoon Brand</p>
+        <p class="bio">Friezy's Cartoon Brand</p>
+
+        <nav class="buttons" aria-label="Friezy's social media">
+
+        <a class="social-button" href="https://x.com/QuietVillePin" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon" aria-hidden="true">𝕏</span>
+          <span>Twitter</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="social-button" href="https://www.tiktok.com/@quietvillepin?_r=1&_t=ZS-9CCLNdBxhXo" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon" aria-hidden="true">♪</span>
+          <span>TikTok</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="social-button" href="https://pin.it/59AqBZJYB" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon" aria-hidden="true">♡</span>
+          <span>Pinterest</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        </nav>
+      </div>
+    </article>
+    <footer>Made By QUIETVILLEPIN</footer>
+  </main>
+
+  <!-- Self-contained version of Quiet Ville's television color toggle. -->
+  <script>
+    const tvButton = document.getElementById('tvButton');
+    tvButton.addEventListener('click', () => {
+      const isOn = tvButton.getAttribute('aria-checked') !== 'true';
+      tvButton.setAttribute('aria-checked', String(isOn));
+      tvButton.classList.toggle('active', isOn);
+      tvButton.querySelector('.tv-state').textContent = isOn ? 'ON' : 'OFF';
+      document.body.classList.toggle('tv-off', !isOn);
+    });
+  </script>
+</body>
+</html>
